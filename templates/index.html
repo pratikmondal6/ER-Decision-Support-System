@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Decision Support System</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mt-5">Emergency Room Decision Support System</h1>
+        
+        <!-- Form for entering patient data -->
+        <form id="patient-form" class="mt-4">
+            <div class="form-group">
+                <label for="heart_rate">Heart Rate:</label>
+                <input type="number" class="form-control" id="heart_rate" required>
+            </div>
+            <div class="form-group">
+                <label for="blood_pressure">Blood Pressure:</label>
+                <input type="number" class="form-control" id="blood_pressure" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" class="form-control" id="age" required>
+            </div>
+            <!-- Add more fields as required -->
+            
+            <button type="submit" class="btn btn-primary">Get Prediction</button>
+        </form>
+
+        <!-- Display the prediction result -->
+        <div id="result" class="mt-4">
+            <h4>Prediction Result:</h4>
+            <p id="risk-score"></p>
+            <p id="alert"></p>
+        </div>
+    </div>
+
+    <!-- Script to handle form submission and display result -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#patient-form").submit(function(event) {
+                event.preventDefault();
+                
+                // Collect form data
+                let formData = {
+                    heart_rate: $("#heart_rate").val(),
+                    blood_pressure: $("#blood_pressure").val(),
+                    age: $("#age").val(),
+                    // Add more fields if necessary
+                };
+
+                // Make a POST request to the Flask API
+                $.ajax({
+                    url: "/predict",
+                    type: "POST",
+                    data: formData,
+                    success: function(response) {
+                        // Display the prediction result
+                        $("#risk-score").text("Risk Score: " + response.risk_score);
+                        $("#alert").text("Alert: " + response.alert);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
